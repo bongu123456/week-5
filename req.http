@@ -1,0 +1,96 @@
+###
+POST http://localhost:4000/user-api/users
+Content-Type: application/json
+
+{
+  "firstName": "the",
+  "lastName": "Test",
+  "email": "the23.2@gmail.com",
+  "password": "author@123",
+  "profileImageUrl": "https://example.com/avatar.png"
+}
+
+###
+POST http://localhost:4000/author-api/users
+Content-Type: application/json
+
+{
+  "firstName": "Acyut",
+  "lastName": "Ravika",
+  "email": "achy.2@gmail.com",
+  "password": "author12@123",
+  "profileImageUrl": "https://example.com/avatars/author.png"
+}
+
+
+###
+POST http://localhost:4000/common-api/login
+Content-Type: application/json
+
+{
+  "email": "achyu.2@gmail.com",
+  "password": "author12@123"
+}
+
+###
+POST http://localhost:4000/author-api/articles
+Content-Type: application/json
+Cookie: 698f842f8e73fd03294d5a0e
+
+{
+  "title": "Test1 Article",
+  "category": "Programming",
+  "content": "This is my test article content"
+}
+
+
+###
+GET http://localhost:4000/author-api/articles
+Cookie: 698f842f8e73fd03294d5a0e
+
+
+###
+PUT http://localhost:4000/author-api/articles/698f84c18e73fd03294d5a12
+Content-Type: application/json
+
+
+{
+  "title": "Updated Article Title",
+  "category": "Programming",
+  "content": "Updated content of the article"
+}
+
+
+###
+DELETE http://localhost:4000/author-api/articles/698f84c18e73fd03294d5a12
+//Cookie: token=<JWT_TOKEN>
+
+###
+GET http://localhost:4000/user-api/articles/98f87308e73fd03294d5a35
+//Cookie: 698f842f8e73fd03294d5a0e
+
+
+###logout
+GET http://localhost:4000/common-api/logout
+
+
+###test route
+GET http://localhost:4000/hello
+
+
+###block
+PUT http://localhost:4000/admin-api/block/698f87308e73fd03294d5a35
+
+###unblock
+PUT http://localhost:4000/admin-api/unblock/698f87308e73fd03294d5a35
+
+###
+PUT http://localhost:4000/common-api/change-password
+Content-Type: application/json
+
+{
+  "email": "achy.2@gmail.com",
+  "currentPassword": "User@123",
+  "newPassword": "Admin@1234"
+}
+
